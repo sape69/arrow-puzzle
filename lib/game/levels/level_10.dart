@@ -1,10 +1,10 @@
-import '../generator/picture/picture_arrow_definition.dart';
-import '../generator/picture/picture_arrow_generator.dart';
+
+import '../generator/picture/picture_definition.dart';
+import '../generator/picture/picture_generator.dart';
 import '../level_data.dart';
 
-const _pictureArrowGenerator = PictureArrowGenerator();
+const _pictureGenerator = PictureGenerator();
 
-final LevelData level10 = _pictureArrowGenerator.generate(
-  boardSize: 11,
-  definitions: stellaPictureArrows,
+final LevelData level10 = _pictureGenerator.generate(
+  stellaCatPicture,
 );
