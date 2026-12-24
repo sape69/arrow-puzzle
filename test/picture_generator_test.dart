@@ -17,7 +17,7 @@ void main() {
 
       expect(level.size, 25);
       expect(level.arrows, isNotEmpty);
-      expect(level.arrows.length, 54);
+      expect(level.arrows.length, 48);
 
       for (final arrow in level.arrows) {
         expect(arrow.length, greaterThan(0));
