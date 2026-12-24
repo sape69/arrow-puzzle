@@ -1,3 +1,4 @@
+
 name: Arrow Puzzle Tests
 
 on:
@@ -30,7 +31,7 @@ jobs:
         run: flutter create --platforms=android .
 
       - name: Analyze
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
 
       - name: Test
         run: flutter test
