@@ -226,4 +226,52 @@ void main() {
       }
     },
   );
+
+  test(
+    'generator should produce valid 15x15 levels with 40 arrows for 100 seeds',
+    () {
+      const boardSize = 15;
+      const arrowCount = 40;
+
+      for (var seed = 1; seed <= 100; seed++) {
+        final level = generator.generate(
+          size: boardSize,
+          arrowCount: arrowCount,
+          random: Random(seed),
+        );
+
+        expect(
+          level.size,
+          boardSize,
+          reason: 'Wrong board size with seed $seed.',
+        );
+
+        expect(
+          level.arrows.length,
+          arrowCount,
+          reason: 'Wrong arrow count with seed $seed.',
+        );
+
+        expect(
+          rules.canPlaceAll(level.arrows),
+          isTrue,
+          reason: 'Invalid arrow placement with seed $seed.',
+        );
+
+        final order = ReverseSolutionOrder(
+          arrows: level.arrows,
+        );
+
+        expect(
+          orderValidator.isValid(
+            arrows: level.arrows,
+            order: order,
+            boardSize: boardSize,
+          ),
+          isTrue,
+          reason: 'Invalid removal order with seed $seed.',
+        );
+      }
+    },
+  );
 }
