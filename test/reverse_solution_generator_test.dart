@@ -180,16 +180,34 @@ void main() {
   );
 
   test(
-    'generator should produce valid removal orders for multiple seeds',
+    'generator should produce valid levels for 100 different seeds',
     () {
       const boardSize = 10;
       const arrowCount = 20;
 
-      for (var seed = 1; seed <= 10; seed++) {
+      for (var seed = 1; seed <= 100; seed++) {
         final level = generator.generate(
           size: boardSize,
           arrowCount: arrowCount,
           random: Random(seed),
+        );
+
+        expect(
+          level.size,
+          boardSize,
+          reason: 'Wrong board size with seed $seed.',
+        );
+
+        expect(
+          level.arrows.length,
+          arrowCount,
+          reason: 'Wrong arrow count with seed $seed.',
+        );
+
+        expect(
+          rules.canPlaceAll(level.arrows),
+          isTrue,
+          reason: 'Invalid arrow placement with seed $seed.',
         );
 
         final order = ReverseSolutionOrder(
