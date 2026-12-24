@@ -13,138 +13,228 @@ class PictureArrowDefinition {
   final List<ArrowDirection> path;
 }
 
-/// Stella-kissan Level 10 -kentän nuolireitit.
+/// Stella-kissan Level 10 -kenttä.
 ///
-/// Reitit eivät leikkaa toisiaan tai itseään.
-/// Jokainen nuoli päättyy laudan reunaan ja osoittaa ulospäin.
+/// 23 nuolta muodostavat kissan kasvojen ja korvien
+/// ääriviivoja, silmiä, kuonoa, viiksiä ja vartaloa.
+///
+/// Kaikki reitit pysyvät 11 x 11 -laudan sisällä.
+/// Reitit eivät kulje toistensa tai itsensä päältä.
+/// Jokainen nuoli päättyy reunaan ja osoittaa ulospäin.
 const stellaPictureArrows = <PictureArrowDefinition>[
-  // Korvat.
+  // Vasemman korvan ääriviiva.
   PictureArrowDefinition(
-    row: 2,
+    row: 3,
     column: 2,
     path: [
       ArrowDirection.up,
       ArrowDirection.up,
+      ArrowDirection.left,
+      ArrowDirection.left,
     ],
   ),
+
+  // Oikean korvan ääriviiva.
+  PictureArrowDefinition(
+    row: 3,
+    column: 8,
+    path: [
+      ArrowDirection.up,
+      ArrowDirection.up,
+      ArrowDirection.right,
+      ArrowDirection.right,
+    ],
+  ),
+
+  // Pään yläosa.
   PictureArrowDefinition(
     row: 2,
-    column: 8,
+    column: 5,
     path: [
       ArrowDirection.up,
       ArrowDirection.up,
     ],
   ),
 
-  // Pään yläreuna.
+  // Pään vasen ja oikea reuna.
   PictureArrowDefinition(
-    row: 3,
+    row: 4,
+    column: 1,
+    path: [
+      ArrowDirection.left,
+    ],
+  ),
+  PictureArrowDefinition(
+    row: 4,
+    column: 9,
+    path: [
+      ArrowDirection.right,
+    ],
+  ),
+
+  // Leuan ja vartalon alaosa.
+  PictureArrowDefinition(
+    row: 7,
     column: 3,
     path: [
-      ArrowDirection.left,
-      ArrowDirection.left,
-      ArrowDirection.left,
+      ArrowDirection.down,
+      ArrowDirection.down,
+      ArrowDirection.down,
     ],
   ),
   PictureArrowDefinition(
-    row: 3,
+    row: 7,
     column: 7,
     path: [
-      ArrowDirection.right,
-      ArrowDirection.right,
-      ArrowDirection.right,
-    ],
-  ),
-
-  // Kasvojen sivut.
-  PictureArrowDefinition(
-    row: 4,
-    column: 2,
-    path: [
       ArrowDirection.down,
       ArrowDirection.down,
       ArrowDirection.down,
-      ArrowDirection.left,
-      ArrowDirection.left,
-    ],
-  ),
-  PictureArrowDefinition(
-    row: 4,
-    column: 8,
-    path: [
-      ArrowDirection.down,
-      ArrowDirection.down,
-      ArrowDirection.down,
-      ArrowDirection.right,
-      ArrowDirection.right,
     ],
   ),
 
   // Silmät.
   PictureArrowDefinition(
-    row: 5,
+    row: 4,
     column: 4,
     path: [
       ArrowDirection.up,
       ArrowDirection.up,
       ArrowDirection.up,
       ArrowDirection.up,
-      ArrowDirection.up,
     ],
   ),
   PictureArrowDefinition(
-    row: 5,
+    row: 4,
     column: 6,
     path: [
       ArrowDirection.up,
       ArrowDirection.up,
       ArrowDirection.up,
       ArrowDirection.up,
-      ArrowDirection.up,
+    ],
+  ),
+
+  // Ylemmät viikset.
+  PictureArrowDefinition(
+    row: 7,
+    column: 2,
+    path: [
+      ArrowDirection.left,
+      ArrowDirection.left,
+    ],
+  ),
+  PictureArrowDefinition(
+    row: 7,
+    column: 8,
+    path: [
+      ArrowDirection.right,
+      ArrowDirection.right,
     ],
   ),
 
   // Kuono.
   PictureArrowDefinition(
-    row: 6,
+    row: 5,
     column: 5,
     path: [
       ArrowDirection.down,
       ArrowDirection.down,
       ArrowDirection.down,
       ArrowDirection.down,
+      ArrowDirection.down,
     ],
   ),
 
-  // Vartalo ja tassut.
+  // Posket.
   PictureArrowDefinition(
-    row: 7,
-    column: 3,
+    row: 5,
+    column: 2,
     path: [
-      ArrowDirection.down,
-      ArrowDirection.down,
-      ArrowDirection.down,
-      ArrowDirection.left,
       ArrowDirection.left,
       ArrowDirection.left,
     ],
   ),
   PictureArrowDefinition(
-    row: 7,
-    column: 7,
+    row: 5,
+    column: 8,
+    path: [
+      ArrowDirection.right,
+      ArrowDirection.right,
+    ],
+  ),
+
+  // Vartalon sivut.
+  PictureArrowDefinition(
+    row: 8,
+    column: 1,
     path: [
       ArrowDirection.down,
       ArrowDirection.down,
+    ],
+  ),
+  PictureArrowDefinition(
+    row: 8,
+    column: 8,
+    path: [
       ArrowDirection.down,
-      ArrowDirection.right,
-      ArrowDirection.right,
-      ArrowDirection.right,
+      ArrowDirection.down,
     ],
   ),
 
   // Häntä.
   PictureArrowDefinition(
-    row: 8,
+    row: 9,
+    column: 9,
+    path: [
+      ArrowDirection.right,
+    ],
+  ),
+
+  // Korvien sisäosat.
+  PictureArrowDefinition(
+    row: 2,
+    column: 3,
+    path: [
+      ArrowDirection.up,
+      ArrowDirection.up,
+    ],
+  ),
+  PictureArrowDefinition(
+    row: 2,
+    column: 7,
+    path: [
+      ArrowDirection.up,
+      ArrowDirection.up,
+    ],
+  ),
+
+  // Pään sivujen yksityiskohdat.
+  PictureArrowDefinition(
+    row: 3,
+    column: 1,
+    path: [
+      ArrowDirection.left,
+    ],
+  ),
+  PictureArrowDefinition(
+    row: 3,
+    column: 9,
+    path: [
+      ArrowDirection.right,
+    ],
+  ),
+
+  // Alemmat viikset.
+  PictureArrowDefinition(
+    row: 6,
+    column: 2,
+    path: [
+      ArrowDirection.left,
+      ArrowDirection.left,
+    ],
+  ),
+  PictureArrowDefinition(
+    row: 6,
     column: 8,
     path: [
       ArrowDirection.right,
