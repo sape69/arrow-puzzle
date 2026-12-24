@@ -1,3 +1,4 @@
+
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -175,6 +176,36 @@ void main() {
         ),
         isTrue,
       );
+    },
+  );
+
+  test(
+    'generator should produce valid removal orders for multiple seeds',
+    () {
+      const boardSize = 10;
+      const arrowCount = 20;
+
+      for (var seed = 1; seed <= 10; seed++) {
+        final level = generator.generate(
+          size: boardSize,
+          arrowCount: arrowCount,
+          random: Random(seed),
+        );
+
+        final order = ReverseSolutionOrder(
+          arrows: level.arrows,
+        );
+
+        expect(
+          orderValidator.isValid(
+            arrows: level.arrows,
+            order: order,
+            boardSize: boardSize,
+          ),
+          isTrue,
+          reason: 'Invalid removal order with seed $seed.',
+        );
+      }
     },
   );
 }
