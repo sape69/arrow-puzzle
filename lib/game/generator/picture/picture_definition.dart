@@ -1,3 +1,4 @@
+
 import '../../arrow.dart';
 
 class PictureDefinition {
@@ -19,21 +20,11 @@ class PictureDefinition {
     return pattern.first.length;
   }
 
-  bool isFilled(
-    int row,
-    int column,
-  ) {
-    return directionAt(
-          row,
-          column,
-        ) !=
-        null;
+  bool isFilled(int row, int column) {
+    return directionAt(row, column) != null;
   }
 
-  ArrowDirection? directionAt(
-    int row,
-    int column,
-  ) {
+  ArrowDirection? directionAt(int row, int column) {
     if (row < 0 ||
         row >= height ||
         column < 0 ||
@@ -41,21 +32,15 @@ class PictureDefinition {
       return null;
     }
 
-    final character = pattern[row][column];
-
-    switch (character) {
+    switch (pattern[row][column]) {
       case '^':
         return ArrowDirection.up;
-
       case '>':
         return ArrowDirection.right;
-
       case 'v':
         return ArrowDirection.down;
-
       case '<':
         return ArrowDirection.left;
-
       default:
         return null;
     }
@@ -65,16 +50,30 @@ class PictureDefinition {
 const stellaCatPicture = PictureDefinition(
   name: 'Stella',
   pattern: [
-    '..^^...^^..',
-    '.^^^^.^^^^.',
-    '^^^^^^^^^^^',
-    '^^>^^^^^<^^',
-    '^^^.....^^^',
-    '^^.......^^',
-    '^^.>...<.^^',
-    '.^^.....^^.',
-    '.^^^^^^^^^.',
-    '..^^^^^^^..',
-    '...^^^^^...',
+    '.........................',
+    '.......<<<.....>>>.......',
+    '......<<<<<...>>>>>......',
+    '.....<<<<<<<.>>>>>>>.....',
+    '....<<<<<<<<>>>>>>>>>....',
+    '...<<<<<<<<<<>>>>>>>>>...',
+    '..<<<<<<<<<<<>>>>>>>>>>..',
+    '..<<<<<<<<<<<>>>>>>>>>>..',
+    '..<<<<<<<<<<<>>>>>>>>>>..',
+    '...<<<<<<<<<<>>>>>>>>>...',
+    '...<<<<<<<<<<>>>>>>>>>...',
+    '....<<<<<<<<<>>>>>>>>....',
+    '.....<<<<<<<<>>>>>>>.....',
+    '......<<<<<<<>>>>>>......',
+    '.......<<<<<<>>>>>.......',
+    '.......<<<<<<>>>>>.......',
+    '......<<<<<<<>>>>>>......',
+    '.....<<<<<<<<>>>>>>>.....',
+    '....<<<<<<<<<>>>>>>>>....',
+    '....<<<<<<<<<>>>>>>>>....',
+    '....<<<<<<<<<>>>>>>>>....',
+    '.....<<<<<<<<>>>>>>>.....',
+    '......<<<<<<<>>>>>>......',
+    '.......<<<<<<>>>>>.......',
+    '........<<<<<>>>>........',
   ],
 );
