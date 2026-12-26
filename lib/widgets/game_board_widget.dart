@@ -35,26 +35,13 @@ class GameBoardWidget extends StatelessWidget {
             constraints.maxHeight,
           );
 
-          // Suurella ruudukolla jokaiselle ruudulle
-          // varataan riittävästi tilaa zoomausta varten.
-          final spacing = _spacing;
-          final padding = _padding;
-
-          final requiredSize =
-              (board.size * 16.0) +
-              (board.size - 1) * spacing +
-              padding * 2;
-
-          final boardDimension = math.max(
-            viewportSize,
-            requiredSize,
-          );
+          final boardDimension = viewportSize;
 
           return ClipRect(
             child: InteractiveViewer(
               constrained: false,
               alignment: Alignment.center,
-              minScale: 0.5,
+              minScale: 1.0,
               maxScale: 5.0,
               boundaryMargin: EdgeInsets.all(
                 boardDimension * 0.15,
